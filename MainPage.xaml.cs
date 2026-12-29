@@ -103,7 +103,7 @@ public sealed partial class MainPage : Page
         if (current is null || !ViewModel.Items.Contains(current)) return;
         ViewModel.Selected = current;
         if (position is { } menuPosition) RowContextMenu.ShowAt(list, new FlyoutShowOptions { Position = menuPosition });
-        else RowContextMenu.ShowAt(list);
+        else RowContextMenu.ShowAt(source as FrameworkElement ?? list);
     }
 
     private static CredentialMetadata? EntryFromElement(DependencyObject? element, ListView list)
