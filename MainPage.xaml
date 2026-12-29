@@ -213,7 +213,8 @@
                                 RightTapped="CredentialRightTapped"
                                 IsEnabled="{x:Bind ViewModel.IsInteractive, Mode=OneWay}"
                                 SelectionMode="Single" ShowsScrollingPlaceholders="True">
-                                <ListView.ContextFlyout>
+                                <!-- Not ContextFlyout: WinUI opens that itself on Shift+F10, before ContextRequested can select the focused row. -->
+                                <FlyoutBase.AttachedFlyout>
                                     <MenuFlyout x:Name="RowContextMenu">
                                         <MenuFlyoutItem AutomationProperties.AutomationId="ContextEditUserName"
                                             Text="Edit username..." Icon="Edit" Command="{x:Bind ViewModel.EditUserNameCommand}" />
@@ -223,7 +224,7 @@
                                         <MenuFlyoutItem AutomationProperties.AutomationId="ContextRefresh"
                                             Text="Refresh" Icon="Refresh" Command="{x:Bind ViewModel.RefreshCommand}" />
                                     </MenuFlyout>
-                                </ListView.ContextFlyout>
+                                </FlyoutBase.AttachedFlyout>
                                 <ListView.ItemTemplate>
                                     <DataTemplate x:DataType="core:CredentialMetadata">
                                         <Grid Padding="4" ColumnSpacing="12">

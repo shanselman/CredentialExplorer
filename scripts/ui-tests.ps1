@@ -134,6 +134,27 @@ if ($Mode -eq 'Standard') {
             Invoke-UI @('invoke', 'CredentialRow0') | Out-Null
         }
     }
+    Test-UI 'Shift+F10 opens the menu for the focused entry' {
+        try {
+            Invoke-UI @('set-value', 'CredentialSearch', 'Example.') | Out-Null
+            Invoke-UI @('invoke', 'CredentialRow0') | Out-Null
+            Assert-Value 'DetailTarget' 'Example.Calendar/demo'
+            # Row 2 is focused but not selected on the first pass, and selected on the second.
+            foreach ($pass in 1..2) {
+                Invoke-UI @('focus', 'CredentialRow2') | Out-Null
+                Invoke-UI @('send-keys', 'shift+f10', '--via', 'send-input') | Out-Null
+                Invoke-UI @('wait-for', 'ContextEditUserName', '-t', '3000') | Out-Null
+                Assert-Value 'DetailTarget' 'Example.Files/demo'
+                Invoke-UI @('invoke', 'ContextEditUserName') | Out-Null
+                Assert-Value 'EditTarget' 'Example.Files/demo'
+                Invoke-UI @('invoke', 'Cancel') | Out-Null
+            }
+        } finally {
+            Invoke-UI @('send-keys', 'esc', '--via', 'send-input') | Out-Null
+            Invoke-UI @('set-value', 'CredentialSearch', 'calendar') | Out-Null
+            Invoke-UI @('invoke', 'CredentialRow0') | Out-Null
+        }
+    }
     Test-UI 'Removal confirmation defaults to cancel and names the exact entry' {
         Invoke-UI @('invoke', 'RemoveCredential') | Out-Null
         Invoke-UI @('wait-for', 'Example.Calendar/demo', '--value', 'Example.Calendar/demo', '--contains') | Out-Null
